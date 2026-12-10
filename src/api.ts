@@ -1,0 +1,8 @@
+import type { Sesion } from './auth';
+export type Acceso = {sesion: Sesion; accessToken: string; refreshToken: string};
+const KEY='ra_acceso_v13';
+export function leerAcceso(): Acceso|null {try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch{return null}}
+export function guardarAcceso(a:Acceso|null){if(a)sessionStorage.setItem(KEY,JSON.stringify(a));else sessionStorage.removeItem(KEY);window.dispatchEvent(new Event('ra-auth'));}
+let renovando:Promise<Acceso|null>|null=null;
+export function renovar(){if(renovando)return renovando;const a=leerAcceso();if(!a)return Promise.resolve(null);renovando=(async()=>{try{const r=await fetch('/api/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refreshToken:a.refreshToken})});if(!r.ok)throw Error();const nuevo:Acceso=await r.json();if(leerAcceso()?.refreshToken!==a.refreshToken)return null;guardarAcceso(nuevo);return nuevo}catch{if(leerAcceso()?.refreshToken===a.refreshToken)guardarAcceso(null);return null}finally{renovando=null}})();return renovando;}
+export async function apiFetch(url:string,init:RequestInit={}){let a=leerAcceso();if(a&&a.sesion.expira<=Date.now()+5000)a=await renovar();const enviar=(token?:string)=>{const headers=new Headers(init.headers);if(token)headers.set('Authorization','Bearer '+token);return fetch(url,{...init,headers})};let r=await enviar(a?.accessToken);if(r.status===401&&a){const actual=leerAcceso();if(!actual||actual.sesion.id!==a.sesion.id)return r;const n=actual.accessToken!==a.accessToken ? actual : await renovar();if(n)r=await enviar(n.accessToken)}return r;}

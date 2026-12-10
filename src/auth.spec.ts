@@ -1,0 +1,3 @@
+import { validarSesion, puedeAdministrar, puedeComprar } from './auth';
+import type { Sesion } from './auth';
+describe('Permisos de interfaz',()=>{const admin:Sesion={id:1,usuario:'admin',nombre:'Ana',rol:'admin',expira:Date.now()+60000};it('admin no compra',()=>{expect(puedeAdministrar(admin)).toBeTrue();expect(puedeComprar(admin)).toBeFalse()});it('cliente no administra',()=>{const u:Sesion={...admin,rol:'user'};expect(puedeComprar(u)).toBeTrue();expect(puedeAdministrar(u)).toBeFalse()});it('rechaza sesión vencida o ausente',()=>{expect(validarSesion({...admin,expira:0})).toBeFalse();expect(puedeComprar(null)).toBeFalse()})});
