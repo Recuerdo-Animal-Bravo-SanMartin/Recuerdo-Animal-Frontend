@@ -91,20 +91,13 @@ http://localhost:5173
 Vite redirige las peticiones /api hacia el backend
 mediante un proxy de desarrollo.
 
-## Usuarios de prueba
+## Cuentas
 
-| Usuario | Contraseña | Rol | Estado |
-|---------|------------|-----|--------|
-| admin | Admin123 | Administrador | Activo |
-| jperez | User123 | Cliente | Activo |
-| cbravo | User123 | Cliente | Inactivo |
-
-Estas credenciales corresponden exclusivamente a usuarios
-de demostración del entorno de desarrollo.
+Los clientes crean su cuenta en `/registro`. El administrador utiliza la contraseña privada configurada en el backend.
 
 ## Funcionalidades principales
 
-- Inicio de sesión.
+- Registro de clientes e inicio de sesión.
 - Autenticación mediante JWT.
 - Renovación de tokens de acceso.
 - Protección de rutas según el rol del usuario.
@@ -224,3 +217,7 @@ Asignatura: Desarrollo Fullstack — DSY1104.
 Institución: Duoc UC.
 
 Equipo de desarrollo: Bravo y San Martín.
+
+## Docker
+
+Ejecutar Compose desde el backend; configurar FRONTEND_CONTEXT según la ubicación de este proyecto. El registro está en /registro. Nginx limita solicitudes de registro por IP; HTTPS debe configurarse antes de publicar.

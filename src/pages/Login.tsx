@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Navigate } from 'react-router';
+import { Navigate, Link } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 export default function Login() {
   const { sesion, entrar } = useAuth();
@@ -20,7 +20,7 @@ export default function Login() {
       <label className="form-label">Contraseña<input type="password" className="form-control" value={clave} onChange={e => setClave(e.target.value)} required autoComplete="current-password" /></label>
       <button className="btn btn-primary">Ingresar</button>
       {mensaje && <p role="alert" className="alert alert-danger mt-3">{mensaje}</p>}
-      <p className="small text-muted mt-3">Cuentas de demostración: <code>admin / Admin123</code> (administrador) y <code>jperez / User123</code> (cliente).</p>
+      <p className="small text-muted mt-3">¿No tienes cuenta? <Link to="/registro">Crear cuenta</Link></p>
     </form>
   </section>;
 }
